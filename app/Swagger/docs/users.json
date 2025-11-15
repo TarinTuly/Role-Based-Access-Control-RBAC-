@@ -1,0 +1,174 @@
+{
+  "/api/v1/users": {
+    "get": {
+      "tags": ["users"],
+      "summary": "Get All Users",
+      "description": "Retrieve a list of all users.",
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "description": "Filter users by status",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "available",
+            "enum": ["available", "pending", "sold"]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation"
+        },
+        "400": {
+          "description": "Invalid status value"
+        }
+      },
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ]
+    },
+    "post": {
+      "tags": ["users"],
+      "summary": "Create a new user",
+      "description": "Create a new user with provided details.",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the user",
+                  "default": "John Doe"
+                },
+                "email": {
+                  "type": "string",
+                  "description": "Email of the user"
+                },
+                "phone": {
+                  "type": "string",
+                  "description": "Phone number of the user"
+                },
+                "password": {
+                  "type": "string",
+                  "description": "Password of the user"
+                }
+              },
+              "required": ["name", "email"]
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "User created successfully"
+        },
+        "400": {
+          "description": "Invalid input"
+        }
+      },
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ]
+    }
+  },
+  "/api/v1/users/{id}": {
+    "put": {
+      "tags": ["users"],
+      "summary": "Update an existing user",
+      "description": "Update an existing user with provided details.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "ID of the user to be updated",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the user"
+                },
+                "email": {
+                  "type": "string",
+                  "description": "Email of the user"
+                },
+                "phone": {
+                  "type": "string",
+                  "description": "Phone number of the user"
+                },
+                "password": {
+                  "type": "string",
+                  "description": "Password of the user"
+                }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "User updated successfully"
+        },
+        "400": {
+          "description": "Invalid input"
+        },
+        "404": {
+          "description": "User not found"
+        }
+      },
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ]
+    },
+    "delete": {
+      "tags": ["users"],
+      "summary": "Delete an existing user",
+      "description": "Delete a user by ID.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "ID of the user to be deleted",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "User deleted successfully"
+        },
+        "404": {
+          "description": "User not found"
+        }
+      },
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ]
+    }
+  }
+}

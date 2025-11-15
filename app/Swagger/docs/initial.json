@@ -1,0 +1,16 @@
+{
+    "/create-token/1": {
+        "get": {
+          "tags": ["Create Token"],
+          "responses": {
+            "200": {
+              "description": "successful operation"
+            },
+            "400": {
+              "description": "Invalid status value"
+            }
+          },
+          "deprecated": false
+        }
+      }
+  }
